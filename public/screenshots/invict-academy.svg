@@ -1,0 +1,49 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#0a0a0a"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Graduation cap -->
+  <g transform="translate(100, 80)">
+    <!-- Cap top -->
+    <polygon points="40,0 20,15 60,15" fill="#00ffd5"/>
+    <!-- Cap board -->
+    <rect x="10" y="15" width="60" height="8" fill="none" stroke="#00ffd5" stroke-width="2"/>
+    <!-- Tassel -->
+    <line x1="40" y1="23" x2="40" y2="50" stroke="#00ffd5" stroke-width="2"/>
+    <circle cx="40" cy="55" r="4" fill="#00ffd5"/>
+  </g>
+
+  <!-- Book -->
+  <g transform="translate(280, 90)">
+    <!-- Left page -->
+    <rect x="0" y="0" width="35" height="55" fill="none" stroke="#00ffd5" stroke-width="2"/>
+    <!-- Right page -->
+    <rect x="35" y="0" width="35" height="55" fill="#00ffd5" opacity="0.2" stroke="#00ffd5" stroke-width="2"/>
+    <!-- Spine -->
+    <line x1="35" y1="0" x2="35" y2="55" stroke="#00ffd5" stroke-width="2.5"/>
+    <!-- Lines on page -->
+    <line x1="5" y1="12" x2="30" y2="12" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
+    <line x1="5" y1="22" x2="30" y2="22" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
+    <line x1="5" y1="32" x2="30" y2="32" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- Globe -->
+  <g transform="translate(460, 95)">
+    <!-- Circle -->
+    <circle cx="25" cy="25" r="25" fill="none" stroke="#00ffd5" stroke-width="2"/>
+    <!-- Horizontal lines -->
+    <line x1="0" y1="25" x2="50" y2="25" stroke="#00ffd5" stroke-width="1" opacity="0.6"/>
+    <path d="M 5 15 Q 25 12 45 15" stroke="#00ffd5" stroke-width="1" opacity="0.6" fill="none"/>
+    <path d="M 5 35 Q 25 38 45 35" stroke="#00ffd5" stroke-width="1" opacity="0.6" fill="none"/>
+    <!-- Vertical lines -->
+    <line x1="25" y1="0" x2="25" y2="50" stroke="#00ffd5" stroke-width="1" opacity="0.6"/>
+  </g>
+
+  <!-- Project name -->
+  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="24" font-weight="bold" fill="#00ffd5" text-anchor="middle">invict-academy</text>
+</svg>

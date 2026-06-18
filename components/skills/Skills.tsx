@@ -24,8 +24,9 @@ export default function Skills() {
                     transition={{ delay: (ci * 4 + ii) * 0.05, duration: 0.3 }}
                     className="group relative p-3 rounded-lg border border-card-border bg-card-bg hover:border-cyan/30 transition-colors text-center"
                   >
-                    <div className="w-10 h-10 mx-auto mb-2 rounded bg-bg flex items-center justify-center text-dim font-mono text-xs group-hover:text-cyan transition-colors">
-                      {item.name.slice(0, 2)}
+                    <div className="w-10 h-10 mx-auto mb-2 rounded bg-bg flex items-center justify-center group-hover:brightness-150 transition-all">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.icon} alt={item.name} width={24} height={24} className="opacity-70 group-hover:opacity-100 transition-opacity" />
                     </div>
                     <span className="text-xs font-mono text-primary">{item.name}</span>
                   </motion.div>

@@ -20,13 +20,13 @@ export default function Services() {
               className="rounded-lg bg-card-bg border border-card-border p-6 hover:border-opacity-50 transition-colors"
               style={{ borderColor: svc.accent + '40' }}
             >
-              <pre className="font-mono text-sm leading-relaxed">
+              <div className="font-mono text-sm leading-relaxed whitespace-pre-wrap break-words">
                 <span className="text-dim">{'{\n'}</span>
                 <span className="text-dim">{'  "service": '}</span>
                 <span style={{ color: svc.accent }}>&quot;{svc.service}&quot;</span>
                 <span className="text-dim">{',\n'}</span>
                 <span className="text-dim">{'  "tools": '}</span>
-                <span className="text-primary">[{svc.tools.map((t) => `"${t}"`).join(', ')}]</span>
+                <span className="text-primary">{'[\n'}{svc.tools.map((t) => `    "${t}"`).join(',\n')}{'\n  ]'}</span>
                 <span className="text-dim">{',\n'}</span>
                 <span className="text-dim">{'  "result": '}</span>
                 <span className="text-green">&quot;{svc.result}&quot;</span>
@@ -34,7 +34,7 @@ export default function Services() {
                 <span className="text-dim">{'  "starting_at": '}</span>
                 <span className="text-cyan">&quot;{svc.starting_at}&quot;</span>
                 <span className="text-dim">{'\n}'}</span>
-              </pre>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -1,0 +1,51 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#0a0a0a"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Plant/Leaf -->
+  <g transform="translate(80, 70)">
+    <!-- Stem -->
+    <line x1="40" y1="80" x2="40" y2="0" stroke="#39ff14" stroke-width="2.5"/>
+    <!-- Left leaf -->
+    <path d="M 40 20 Q 20 25 15 40 Q 20 35 40 35 Z" fill="#39ff14" opacity="0.7"/>
+    <!-- Right leaf -->
+    <path d="M 40 45 Q 60 50 65 65 Q 60 60 40 55 Z" fill="#39ff14" opacity="0.7"/>
+    <!-- Top leaf -->
+    <ellipse cx="40" cy="8" rx="8" ry="12" fill="none" stroke="#39ff14" stroke-width="2.5"/>
+  </g>
+
+  <!-- Sensor dot (IoT node) -->
+  <g transform="translate(280, 100)">
+    <!-- Central circle -->
+    <circle cx="0" cy="0" r="12" fill="#39ff14" opacity="0.8"/>
+    <!-- Pulsing rings -->
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#39ff14" stroke-width="1.5" opacity="0.4"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#39ff14" stroke-width="1" opacity="0.2"/>
+    <!-- Corner dots -->
+    <circle cx="-20" cy="-20" r="3" fill="#39ff14" opacity="0.5"/>
+    <circle cx="20" cy="-20" r="3" fill="#39ff14" opacity="0.5"/>
+    <circle cx="-20" cy="20" r="3" fill="#39ff14" opacity="0.5"/>
+    <circle cx="20" cy="20" r="3" fill="#39ff14" opacity="0.5"/>
+  </g>
+
+  <!-- Water drop -->
+  <g transform="translate(480, 90)">
+    <!-- Drop shape -->
+    <path d="M 20 0 Q 10 15 10 25 Q 10 35 20 40 Q 30 35 30 25 Q 30 15 20 0 Z" fill="none" stroke="#39ff14" stroke-width="2.5"/>
+    <!-- Water lines inside -->
+    <path d="M 15 18 Q 20 20 25 18" stroke="#39ff14" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <path d="M 14 26 Q 20 28 26 26" stroke="#39ff14" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- Connecting lines -->
+  <line x1="150" y1="110" x2="245" y2="110" stroke="#39ff14" stroke-width="1.5" opacity="0.5"/>
+  <line x1="335" y1="110" x2="420" y2="110" stroke="#39ff14" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Project name -->
+  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="28" font-weight="bold" fill="#39ff14" text-anchor="middle">agritech</text>
+</svg>

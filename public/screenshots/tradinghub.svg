@@ -1,0 +1,46 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#0a0a0a"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+
+  <!-- Candlestick chart -->
+  <g transform="translate(80, 60)">
+    <!-- Candle 1 (green up) -->
+    <line x1="20" y1="15" x2="20" y2="50" stroke="#39ff14" stroke-width="1.5"/>
+    <rect x="10" y="30" width="20" height="15" fill="none" stroke="#39ff14" stroke-width="2"/>
+
+    <!-- Candle 2 (red down) -->
+    <line x1="50" y1="20" x2="50" y2="55" stroke="#ff3366" stroke-width="1.5"/>
+    <rect x="40" y="25" width="20" height="20" fill="#ff3366" opacity="0.3" stroke="#ff3366" stroke-width="2"/>
+
+    <!-- Candle 3 (green up) -->
+    <line x1="80" y1="25" x2="80" y2="50" stroke="#39ff14" stroke-width="1.5"/>
+    <rect x="70" y="35" width="20" height="15" fill="none" stroke="#39ff14" stroke-width="2"/>
+
+    <!-- Candle 4 (green up) -->
+    <line x1="110" y1="10" x2="110" y2="50" stroke="#39ff14" stroke-width="1.5"/>
+    <rect x="100" y="25" width="20" height="20" fill="none" stroke="#39ff14" stroke-width="2"/>
+  </g>
+
+  <!-- Connected zones boxes -->
+  <g transform="translate(240, 80)">
+    <!-- Zone 1 -->
+    <rect x="0" y="0" width="60" height="50" fill="none" stroke="#39ff14" stroke-width="2" rx="3"/>
+    <text x="30" y="30" font-family="'Monaco', 'Courier New', monospace" font-size="12" fill="#39ff14" text-anchor="middle" dominant-baseline="middle">ZONE</text>
+
+    <!-- Connection -->
+    <line x1="65" y1="25" x2="95" y2="25" stroke="#39ff14" stroke-width="2"/>
+    <polygon points="95,25 88,21 88,29" fill="#39ff14"/>
+
+    <!-- Zone 2 -->
+    <rect x="100" y="0" width="60" height="50" fill="none" stroke="#ff3366" stroke-width="2" rx="3"/>
+    <text x="130" y="30" font-family="'Monaco', 'Courier New', monospace" font-size="12" fill="#ff3366" text-anchor="middle" dominant-baseline="middle">ZONE</text>
+  </g>
+
+  <!-- Project name -->
+  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="28" font-weight="bold" fill="#39ff14" text-anchor="middle">tradinghub</text>
+</svg>
