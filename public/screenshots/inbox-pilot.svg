@@ -1,44 +1,152 @@
 <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    <pattern id="bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1a1a1a" stroke-width="0.5"/>
     </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+
+  <!-- Background -->
   <rect width="640" height="360" fill="#0a0a0a"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
+  <rect width="640" height="360" fill="url(#bg-grid)"/>
 
-  <!-- Envelope -->
-  <g transform="translate(120, 70)">
-    <!-- Outer rectangle -->
-    <rect x="0" y="0" width="100" height="70" fill="none" stroke="#00ffd5" stroke-width="2.5"/>
-    <!-- Flap -->
-    <polygon points="0,0 50,35 100,0" fill="none" stroke="#00ffd5" stroke-width="2.5"/>
-    <!-- Inner line -->
-    <line x1="0" y1="0" x2="50" y2="30" stroke="#00ffd5" stroke-width="1.5" opacity="0.6"/>
-    <line x1="100" y1="0" x2="50" y2="30" stroke="#00ffd5" stroke-width="1.5" opacity="0.6"/>
-  </g>
+  <!-- Browser chrome -->
+  <rect x="20" y="12" width="600" height="300" rx="8" fill="#111" stroke="#222" stroke-width="1"/>
+  <rect x="20" y="12" width="600" height="30" rx="8" fill="#1a1a1a"/>
+  <rect x="20" y="34" width="600" height="8" fill="#1a1a1a"/>
+  <circle cx="38" cy="27" r="5" fill="#ff5f56"/>
+  <circle cx="56" cy="27" r="5" fill="#ffbd2e"/>
+  <circle cx="74" cy="27" r="5" fill="#27c93f"/>
+  <rect x="180" y="18" width="240" height="18" rx="9" fill="#0a0a0a"/>
+  <text x="300" y="31" font-family="monospace" font-size="9" fill="#555" text-anchor="middle">inbox-pilot.io/inbox</text>
 
-  <!-- AI sparkle effect -->
-  <g transform="translate(320, 110)">
-    <!-- Central star -->
-    <polygon points="0,-15 3,-5 13,-3 5,3 7,13 0,8 -7,13 -5,3 -13,-3 -3,-5" fill="#a855f7" opacity="0.8"/>
+  <!-- Left sidebar -->
+  <rect x="20" y="42" width="100" height="270" fill="#0f0f0f" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="60" y="60" font-family="monospace" font-size="10" fill="#a855f7" font-weight="bold" text-anchor="middle">INBOX</text>
+  <rect x="28" y="66" width="84" height="20" rx="3" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.4" stroke-width="0.5"/>
+  <text x="60" y="80" font-family="monospace" font-size="7.5" fill="#a855f7" text-anchor="middle">Inbox</text>
+  <rect x="88" y="68" width="16" height="12" rx="6" fill="#a855f7" fill-opacity="0.4"/>
+  <text x="96" y="78" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">12</text>
+  <text x="60" y="101" font-family="monospace" font-size="7.5" fill="#444" text-anchor="middle">Priority</text>
+  <rect x="88" y="93" width="14" height="12" rx="6" fill="#ff3366" fill-opacity="0.4"/>
+  <text x="95" y="103" font-family="monospace" font-size="6" fill="#fff" text-anchor="middle">3</text>
+  <text x="60" y="120" font-family="monospace" font-size="7.5" fill="#444" text-anchor="middle">Drafts</text>
+  <text x="60" y="138" font-family="monospace" font-size="7.5" fill="#444" text-anchor="middle">Sent</text>
+  <text x="60" y="156" font-family="monospace" font-size="7.5" fill="#444" text-anchor="middle">Archive</text>
+  <text x="60" y="174" font-family="monospace" font-size="7.5" fill="#444" text-anchor="middle">Spam</text>
+  <line x1="28" y1="186" x2="108" y2="186" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="30" y="200" font-family="monospace" font-size="7" fill="#333">LABELS</text>
+  <rect x="30" y="206" width="6" height="6" rx="1" fill="#a855f7"/>
+  <text x="40" y="213" font-family="monospace" font-size="7" fill="#555">Work</text>
+  <rect x="30" y="220" width="6" height="6" rx="1" fill="#39ff14"/>
+  <text x="40" y="227" font-family="monospace" font-size="7" fill="#555">Jobs</text>
+  <rect x="30" y="234" width="6" height="6" rx="1" fill="#00ffd5"/>
+  <text x="40" y="241" font-family="monospace" font-size="7" fill="#555">Personal</text>
+  <rect x="30" y="248" width="6" height="6" rx="1" fill="#ff3366"/>
+  <text x="40" y="255" font-family="monospace" font-size="7" fill="#555">Urgent</text>
+  <!-- AI badge -->
+  <rect x="24" y="272" width="80" height="26" rx="4" fill="#a855f7" fill-opacity="0.08" stroke="#a855f7" stroke-opacity="0.3" stroke-width="0.5"/>
+  <text x="64" y="284" font-family="monospace" font-size="7" fill="#a855f7" text-anchor="middle">AI: active</text>
+  <text x="64" y="294" font-family="monospace" font-size="6" fill="#666" text-anchor="middle">GPT-4o pilot</text>
 
-    <!-- Surrounding sparks -->
-    <circle cx="-25" cy="-15" r="2.5" fill="#a855f7" opacity="0.6"/>
-    <circle cx="25" cy="-15" r="2.5" fill="#a855f7" opacity="0.6"/>
-    <circle cx="-20" cy="20" r="2.5" fill="#a855f7" opacity="0.6"/>
-    <circle cx="20" cy="20" r="2.5" fill="#a855f7" opacity="0.6"/>
+  <!-- Email list panel -->
+  <rect x="120" y="42" width="228" height="270" fill="#0d0d0d" stroke="#1a1a1a" stroke-width="0.5"/>
+  <rect x="120" y="42" width="228" height="24" fill="#1a1a1a"/>
+  <text x="134" y="57" font-family="monospace" font-size="7" fill="#888">Inbox  —  12 unread</text>
 
-    <!-- Light rays -->
-    <line x1="0" y1="-25" x2="0" y2="-35" stroke="#a855f7" stroke-width="1.5" opacity="0.5"/>
-    <line x1="25" y1="0" x2="35" y2="0" stroke="#a855f7" stroke-width="1.5" opacity="0.5"/>
-    <line x1="-25" y1="0" x2="-35" y2="0" stroke="#a855f7" stroke-width="1.5" opacity="0.5"/>
-  </g>
+  <!-- Email item 1 - HIGH priority -->
+  <rect x="120" y="66" width="228" height="40" fill="#a855f7" fill-opacity="0.05" stroke="#a855f7" stroke-width="0" stroke-opacity="0.3"/>
+  <rect x="120" y="66" width="3" height="40" fill="#ff3366"/>
+  <text x="130" y="80" font-family="monospace" font-size="7" fill="#e0e0e0" font-weight="bold">Alpitronic — Decision</text>
+  <text x="130" y="92" font-family="monospace" font-size="6.5" fill="#666">Re: your application for Softw...</text>
+  <rect x="296" y="69" width="24" height="10" rx="2" fill="#ff3366" fill-opacity="0.25"/>
+  <text x="308" y="78" font-family="monospace" font-size="6" fill="#ff3366" text-anchor="middle">HIGH</text>
+  <text x="338" y="78" font-family="monospace" font-size="6" fill="#444">09:14</text>
 
-  <!-- Cyan accent lines -->
-  <line x1="230" y1="120" x2="280" y2="120" stroke="#00ffd5" stroke-width="2" opacity="0.6"/>
-  <line x1="360" y1="120" x2="410" y2="120" stroke="#00ffd5" stroke-width="2" opacity="0.6"/>
+  <!-- Email item 2 - MED priority -->
+  <rect x="120" y="106" width="228" height="40" fill="#0d0d0d"/>
+  <rect x="120" y="106" width="3" height="40" fill="#ffbd2e"/>
+  <text x="130" y="120" font-family="monospace" font-size="7" fill="#e0e0e0" font-weight="bold">kapa.ai — Interview Invite</text>
+  <text x="130" y="132" font-family="monospace" font-size="6.5" fill="#666">Hi Ali, we'd love to schedule...</text>
+  <rect x="296" y="109" width="24" height="10" rx="2" fill="#ffbd2e" fill-opacity="0.2"/>
+  <text x="308" y="118" font-family="monospace" font-size="6" fill="#ffbd2e" text-anchor="middle">MED</text>
+  <text x="338" y="118" font-family="monospace" font-size="6" fill="#444">08:47</text>
 
-  <!-- Project name -->
-  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="28" font-weight="bold" fill="#a855f7" text-anchor="middle">inbox-pilot</text>
+  <!-- Email item 3 - MED -->
+  <rect x="120" y="146" width="228" height="40" fill="#111"/>
+  <rect x="120" y="146" width="3" height="40" fill="#a855f7"/>
+  <text x="130" y="160" font-family="monospace" font-size="7" fill="#e0e0e0">Massimiliano Rossi</text>
+  <text x="130" y="172" font-family="monospace" font-size="6.5" fill="#666">Re: STR property mgmt intro...</text>
+  <rect x="296" y="149" width="24" height="10" rx="2" fill="#a855f7" fill-opacity="0.2"/>
+  <text x="308" y="158" font-family="monospace" font-size="6" fill="#a855f7" text-anchor="middle">MED</text>
+  <text x="338" y="158" font-family="monospace" font-size="6" fill="#444">08:12</text>
+
+  <!-- Email item 4 - LOW -->
+  <rect x="120" y="186" width="228" height="40" fill="#0d0d0d"/>
+  <rect x="120" y="186" width="3" height="40" fill="#555"/>
+  <text x="130" y="200" font-family="monospace" font-size="7" fill="#888">GitHub</text>
+  <text x="130" y="212" font-family="monospace" font-size="6.5" fill="#555">Your repo invict-academy received...</text>
+  <rect x="296" y="189" width="24" height="10" rx="2" fill="#333"/>
+  <text x="308" y="198" font-family="monospace" font-size="6" fill="#666" text-anchor="middle">LOW</text>
+  <text x="338" y="198" font-family="monospace" font-size="6" fill="#444">07:30</text>
+
+  <!-- Email item 5 - LOW -->
+  <rect x="120" y="226" width="228" height="40" fill="#111"/>
+  <rect x="120" y="226" width="3" height="40" fill="#555"/>
+  <text x="130" y="240" font-family="monospace" font-size="7" fill="#666">Vercel</text>
+  <text x="130" y="252" font-family="monospace" font-size="6.5" fill="#444">Deploy succeeded: portfolio main</text>
+  <rect x="296" y="229" width="24" height="10" rx="2" fill="#333"/>
+  <text x="308" y="238" font-family="monospace" font-size="6" fill="#555" text-anchor="middle">LOW</text>
+  <text x="338" y="238" font-family="monospace" font-size="6" fill="#444">06:55</text>
+
+  <!-- Email item 6 -->
+  <rect x="120" y="266" width="228" height="44" fill="#0d0d0d"/>
+  <text x="130" y="280" font-family="monospace" font-size="7" fill="#555">Notion</text>
+  <text x="130" y="292" font-family="monospace" font-size="6.5" fill="#444">Weekly digest — 3 tasks due...</text>
+  <text x="338" y="280" font-family="monospace" font-size="6" fill="#333">Jun 15</text>
+
+  <!-- Right panel: AI draft preview -->
+  <rect x="348" y="42" width="272" height="270" fill="#0d0d0d" stroke="#1a1a1a" stroke-width="0.5"/>
+  <!-- Email header area -->
+  <rect x="348" y="42" width="272" height="60" fill="#111"/>
+  <text x="362" y="58" font-family="monospace" font-size="7" fill="#888">FROM: nathalie@alpitronic.com</text>
+  <text x="362" y="70" font-family="monospace" font-size="7" fill="#888">TO: ali@email.com</text>
+  <text x="362" y="82" font-family="monospace" font-size="7" fill="#aaa">SUBJ: Re: Application — Software Developer</text>
+  <rect x="530" y="50" width="76" height="14" rx="3" fill="#ff3366" fill-opacity="0.15" stroke="#ff3366" stroke-opacity="0.4" stroke-width="0.5"/>
+  <text x="568" y="61" font-family="monospace" font-size="6.5" fill="#ff3366" text-anchor="middle">HIGH PRIORITY</text>
+
+  <!-- Email body -->
+  <text x="362" y="118" font-family="monospace" font-size="7" fill="#666">Dear Ali,</text>
+  <text x="362" y="134" font-family="monospace" font-size="7" fill="#555">Thank you for your interest in the</text>
+  <text x="362" y="148" font-family="monospace" font-size="7" fill="#555">Software Developer role at Alpitronic.</text>
+  <text x="362" y="162" font-family="monospace" font-size="7" fill="#555">After careful consideration, we regret</text>
+  <text x="362" y="176" font-family="monospace" font-size="7" fill="#555">to inform you that we have decided to</text>
+  <text x="362" y="190" font-family="monospace" font-size="7" fill="#555">move forward with other candidates...</text>
+
+  <!-- AI Draft section -->
+  <rect x="348" y="208" width="272" height="104" fill="#0f0f0f" stroke="#a855f7" stroke-opacity="0.3" stroke-width="1"/>
+  <rect x="348" y="208" width="272" height="20" fill="#a855f7" fill-opacity="0.08"/>
+  <text x="358" y="222" font-family="monospace" font-size="7" fill="#a855f7" font-weight="bold">AI DRAFT REPLY</text>
+  <rect x="576" y="211" width="34" height="12" rx="2" fill="#a855f7" fill-opacity="0.2" filter="url(#glow)"/>
+  <text x="593" y="221" font-family="monospace" font-size="6" fill="#a855f7" text-anchor="middle">GPT-4o</text>
+
+  <text x="358" y="240" font-family="monospace" font-size="6.5" fill="#777">Dear Nathalie,</text>
+  <text x="358" y="254" font-family="monospace" font-size="6.5" fill="#666">Thank you for letting me know. I</text>
+  <text x="358" y="266" font-family="monospace" font-size="6.5" fill="#666">appreciate the time your team took to</text>
+  <text x="358" y="278" font-family="monospace" font-size="6.5" fill="#666">review my application. I remain...</text>
+
+  <!-- Action buttons -->
+  <rect x="358" y="292" width="50" height="14" rx="3" fill="#a855f7" fill-opacity="0.3"/>
+  <text x="383" y="303" font-family="monospace" font-size="6" fill="#a855f7" text-anchor="middle">Send</text>
+  <rect x="414" y="292" width="50" height="14" rx="3" fill="#333"/>
+  <text x="439" y="303" font-family="monospace" font-size="6" fill="#888" text-anchor="middle">Edit</text>
+  <rect x="470" y="292" width="60" height="14" rx="3" fill="#333"/>
+  <text x="500" y="303" font-family="monospace" font-size="6" fill="#888" text-anchor="middle">Discard</text>
+  <text x="540" y="303" font-family="monospace" font-size="6" fill="#a855f7">↻ Regen</text>
+
+  <!-- Bottom label -->
+  <text x="320" y="342" font-family="monospace" font-size="13" fill="#a855f7" text-anchor="middle" opacity="0.8">Inbox Pilot — AI Email Triage &amp; Auto-Draft System</text>
 </svg>

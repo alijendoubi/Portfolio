@@ -1,55 +1,149 @@
 <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    <pattern id="bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1a1a1a" stroke-width="0.5"/>
     </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+
+  <!-- Background -->
   <rect width="640" height="360" fill="#0a0a0a"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
+  <rect width="640" height="360" fill="url(#bg-grid)"/>
 
-  <!-- Passport/Document -->
-  <g transform="translate(80, 80)">
-    <!-- Book cover -->
-    <rect x="0" y="0" width="80" height="100" fill="none" stroke="#00ffd5" stroke-width="2.5" rx="4"/>
-    <!-- Inner pages hint -->
-    <line x1="5" y1="15" x2="75" y2="15" stroke="#00ffd5" stroke-width="1" opacity="0.6"/>
-    <line x1="5" y1="35" x2="75" y2="35" stroke="#00ffd5" stroke-width="1" opacity="0.6"/>
-    <line x1="5" y1="55" x2="75" y2="55" stroke="#00ffd5" stroke-width="1" opacity="0.6"/>
-    <!-- Seal -->
-    <circle cx="40" cy="75" r="12" fill="none" stroke="#00ffd5" stroke-width="1.5" opacity="0.7"/>
-    <line x1="40" y1="63" x2="40" y2="87" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
-  </g>
+  <!-- Browser chrome -->
+  <rect x="20" y="12" width="600" height="300" rx="8" fill="#111" stroke="#222" stroke-width="1"/>
+  <rect x="20" y="12" width="600" height="30" rx="8" fill="#1a1a1a"/>
+  <rect x="20" y="34" width="600" height="8" fill="#1a1a1a"/>
+  <circle cx="38" cy="27" r="5" fill="#ff5f56"/>
+  <circle cx="56" cy="27" r="5" fill="#ffbd2e"/>
+  <circle cx="74" cy="27" r="5" fill="#27c93f"/>
+  <rect x="180" y="18" width="240" height="18" rx="9" fill="#0a0a0a"/>
+  <text x="300" y="31" font-family="monospace" font-size="9" fill="#555" text-anchor="middle">visa-way.io/applications</text>
 
-  <!-- Checkmarks -->
-  <g transform="translate(260, 90)">
-    <!-- Checkmark 1 -->
-    <circle cx="20" cy="20" r="18" fill="none" stroke="#00ffd5" stroke-width="2"/>
-    <path d="M 10 20 L 17 28 L 30 15" stroke="#00ffd5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top nav + progress -->
+  <rect x="20" y="42" width="600" height="36" fill="#0f0f0f" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="32" y="56" font-family="monospace" font-size="9" fill="#00ffd5" font-weight="bold">VISA-WAY</text>
+  <text x="32" y="70" font-family="monospace" font-size="7" fill="#444">Application Portal  —  Kanban View</text>
+  <!-- Overall progress bar -->
+  <text x="360" y="56" font-family="monospace" font-size="7" fill="#555">Overall progress</text>
+  <rect x="360" y="61" width="200" height="8" rx="4" fill="#1a1a1a"/>
+  <rect x="360" y="61" width="130" height="8" rx="4" fill="#00ffd5" fill-opacity="0.5"/>
+  <text x="568" y="70" font-family="monospace" font-size="7" fill="#00ffd5">65%</text>
+  <text x="590" y="56" font-family="monospace" font-size="7" fill="#444" text-anchor="end">3 active</text>
 
-    <!-- Checkmark 2 -->
-    <circle cx="20" cy="55" r="18" fill="none" stroke="#00ffd5" stroke-width="2"/>
-    <path d="M 10 55 L 17 63 L 30 50" stroke="#00ffd5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Kanban columns: Doc Prep | Submitted | Processing | Approved -->
+  <!-- Column 1: Document Prep -->
+  <rect x="24" y="86" width="140" height="220" rx="5" fill="#111" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="24" y="86" width="140" height="22" rx="5" fill="#1a1a1a"/>
+  <rect x="24" y="100" width="140" height="8" fill="#1a1a1a"/>
+  <rect x="28" y="89" width="8" height="8" rx="2" fill="#666"/>
+  <text x="42" y="102" font-family="monospace" font-size="7.5" fill="#888" font-weight="bold">DOCUMENT PREP</text>
+  <rect x="148" y="90" width="12" height="12" rx="6" fill="#555"/>
+  <text x="154" y="100" font-family="monospace" font-size="6" fill="#ddd" text-anchor="middle">2</text>
 
-    <!-- Arrow connecting -->
-    <path d="M 50 35 L 75 35" stroke="#00ffd5" stroke-width="2" fill="none"/>
-    <polygon points="75,35 68,30 68,40" fill="#00ffd5"/>
-  </g>
+  <!-- Card 1 -->
+  <rect x="30" y="116" width="128" height="56" rx="4" fill="#1a1a1a" stroke="#00ffd5" stroke-width="0.5" stroke-opacity="0.4"/>
+  <text x="38" y="130" font-family="monospace" font-size="7" fill="#e0e0e0">Italy Tier 1 Visa</text>
+  <text x="38" y="142" font-family="monospace" font-size="6" fill="#555">S. Rahman</text>
+  <rect x="38" y="148" width="80" height="6" rx="3" fill="#222"/>
+  <rect x="38" y="148" width="44" height="6" rx="3" fill="#00ffd5" fill-opacity="0.4"/>
+  <text x="38" y="163" font-family="monospace" font-size="5.5" fill="#555">55% — 4 docs missing</text>
 
-  <!-- Globe -->
-  <g transform="translate(440, 85)">
-    <!-- Sphere -->
-    <circle cx="40" cy="40" r="35" fill="none" stroke="#00ffd5" stroke-width="2.5"/>
-    <!-- Horizontal rings -->
-    <ellipse cx="40" cy="40" rx="35" ry="15" fill="none" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
-    <ellipse cx="40" cy="40" rx="35" ry="8" fill="none" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
-    <!-- Meridian -->
-    <path d="M 40 5 Q 30 40 40 75 Q 50 40 40 5" fill="none" stroke="#00ffd5" stroke-width="1" opacity="0.5"/>
-    <!-- Continents hint (dots) -->
-    <circle cx="50" cy="30" r="3" fill="#00ffd5" opacity="0.6"/>
-    <circle cx="35" cy="50" r="3" fill="#00ffd5" opacity="0.6"/>
-    <circle cx="55" cy="55" r="2.5" fill="#00ffd5" opacity="0.5"/>
-  </g>
+  <!-- Card 2 -->
+  <rect x="30" y="178" width="128" height="48" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+  <text x="38" y="192" font-family="monospace" font-size="7" fill="#e0e0e0">UK Skilled Worker</text>
+  <text x="38" y="204" font-family="monospace" font-size="6" fill="#555">T. Nguyen</text>
+  <rect x="38" y="210" width="80" height="6" rx="3" fill="#222"/>
+  <rect x="38" y="210" width="24" height="6" rx="3" fill="#00ffd5" fill-opacity="0.3"/>
+  <text x="38" y="223" font-family="monospace" font-size="5.5" fill="#555">30% — gathering</text>
 
-  <!-- Project name -->
-  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="28" font-weight="bold" fill="#00ffd5" text-anchor="middle">visa-way</text>
+  <!-- Column 2: Submitted -->
+  <rect x="172" y="86" width="140" height="220" rx="5" fill="#111" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="172" y="86" width="140" height="22" rx="5" fill="#1a1a1a"/>
+  <rect x="172" y="100" width="140" height="8" fill="#1a1a1a"/>
+  <rect x="176" y="89" width="8" height="8" rx="2" fill="#ffbd2e"/>
+  <text x="190" y="102" font-family="monospace" font-size="7.5" fill="#ffbd2e" font-weight="bold">SUBMITTED</text>
+  <rect x="296" y="90" width="12" height="12" rx="6" fill="#ffbd2e" fill-opacity="0.4"/>
+  <text x="302" y="100" font-family="monospace" font-size="6" fill="#ffcf6e" text-anchor="middle">3</text>
+
+  <!-- Card 3 -->
+  <rect x="178" y="116" width="128" height="60" rx="4" fill="#1a1a1a" stroke="#ffbd2e" stroke-width="0.5" stroke-opacity="0.5"/>
+  <text x="186" y="130" font-family="monospace" font-size="7" fill="#e0e0e0">Germany Blue Card</text>
+  <text x="186" y="142" font-family="monospace" font-size="6" fill="#555">A. Petrov</text>
+  <text x="186" y="154" font-family="monospace" font-size="6" fill="#666">Submitted: Jun 10</text>
+  <text x="186" y="166" font-family="monospace" font-size="6" fill="#555">Await acknowledge</text>
+
+  <!-- Card 4 -->
+  <rect x="178" y="182" width="128" height="56" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+  <text x="186" y="196" font-family="monospace" font-size="7" fill="#e0e0e0">Canada Express</text>
+  <text x="186" y="208" font-family="monospace" font-size="6" fill="#555">M. Okonkwo</text>
+  <text x="186" y="220" font-family="monospace" font-size="6" fill="#666">Submitted: Jun 5</text>
+  <text x="186" y="232" font-family="monospace" font-size="5.5" fill="#555">ETA: 45 days</text>
+
+  <!-- Card 5 -->
+  <rect x="178" y="244" width="128" height="48" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+  <text x="186" y="258" font-family="monospace" font-size="7" fill="#e0e0e0">NL Highly Skilled</text>
+  <text x="186" y="270" font-family="monospace" font-size="6" fill="#555">L. Park</text>
+  <text x="186" y="282" font-family="monospace" font-size="6" fill="#666">Submitted: May 30</text>
+
+  <!-- Column 3: Processing -->
+  <rect x="320" y="86" width="140" height="220" rx="5" fill="#111" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="320" y="86" width="140" height="22" rx="5" fill="#1a1a1a"/>
+  <rect x="320" y="100" width="140" height="8" fill="#1a1a1a"/>
+  <rect x="324" y="89" width="8" height="8" rx="2" fill="#00ffd5"/>
+  <text x="338" y="102" font-family="monospace" font-size="7.5" fill="#00ffd5" font-weight="bold">PROCESSING</text>
+  <rect x="444" y="90" width="12" height="12" rx="6" fill="#00ffd5" fill-opacity="0.3"/>
+  <text x="450" y="100" font-family="monospace" font-size="6" fill="#00ffd5" text-anchor="middle">2</text>
+
+  <!-- Card 6 -->
+  <rect x="326" y="116" width="128" height="64" rx="4" fill="#1a1a1a" stroke="#00ffd5" stroke-width="1" filter="url(#glow)"/>
+  <text x="334" y="130" font-family="monospace" font-size="7" fill="#e0e0e0">UAE Residency</text>
+  <text x="334" y="142" font-family="monospace" font-size="6" fill="#555">K. Al-Rashid</text>
+  <text x="334" y="154" font-family="monospace" font-size="6" fill="#00ffd5">Interview booked</text>
+  <text x="334" y="166" font-family="monospace" font-size="6" fill="#666">Jun 22 — 14:30</text>
+  <rect x="334" y="171" width="112" height="5" rx="2" fill="#222"/>
+  <rect x="334" y="171" width="82" height="5" rx="2" fill="#00ffd5" fill-opacity="0.5"/>
+
+  <!-- Card 7 -->
+  <rect x="326" y="186" width="128" height="56" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="0.5"/>
+  <text x="334" y="200" font-family="monospace" font-size="7" fill="#e0e0e0">Australia PR</text>
+  <text x="334" y="212" font-family="monospace" font-size="6" fill="#555">H. Schmidt</text>
+  <text x="334" y="224" font-family="monospace" font-size="6" fill="#666">Biometrics done</text>
+  <text x="334" y="236" font-family="monospace" font-size="5.5" fill="#555">Decision in ~14 days</text>
+
+  <!-- Column 4: Approved -->
+  <rect x="468" y="86" width="144" height="220" rx="5" fill="#111" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="468" y="86" width="144" height="22" rx="5" fill="#1a1a1a"/>
+  <rect x="468" y="100" width="144" height="8" fill="#1a1a1a"/>
+  <rect x="472" y="89" width="8" height="8" rx="2" fill="#39ff14"/>
+  <text x="486" y="102" font-family="monospace" font-size="7.5" fill="#39ff14" font-weight="bold">APPROVED</text>
+  <rect x="596" y="90" width="12" height="12" rx="6" fill="#39ff14" fill-opacity="0.3"/>
+  <text x="602" y="100" font-family="monospace" font-size="6" fill="#39ff14" text-anchor="middle">3</text>
+
+  <!-- Card 8 -->
+  <rect x="474" y="116" width="132" height="56" rx="4" fill="#39ff14" fill-opacity="0.06" stroke="#39ff14" stroke-width="0.5" stroke-opacity="0.6"/>
+  <text x="482" y="130" font-family="monospace" font-size="7" fill="#e0e0e0">Spain Digital Nomad</text>
+  <text x="482" y="142" font-family="monospace" font-size="6" fill="#555">M. Johnson</text>
+  <text x="482" y="154" font-family="monospace" font-size="6" fill="#39ff14">APPROVED ✓</text>
+  <text x="482" y="163" font-family="monospace" font-size="5.5" fill="#555">Valid 12 months</text>
+
+  <!-- Card 9 -->
+  <rect x="474" y="178" width="132" height="56" rx="4" fill="#39ff14" fill-opacity="0.04" stroke="#39ff14" stroke-width="0.5" stroke-opacity="0.4"/>
+  <text x="482" y="192" font-family="monospace" font-size="7" fill="#e0e0e0">Portugal D8</text>
+  <text x="482" y="204" font-family="monospace" font-size="6" fill="#555">C. Williams</text>
+  <text x="482" y="216" font-family="monospace" font-size="6" fill="#39ff14">APPROVED ✓</text>
+  <text x="482" y="225" font-family="monospace" font-size="5.5" fill="#555">Pickup ready</text>
+
+  <!-- Card 10 -->
+  <rect x="474" y="240" width="132" height="56" rx="4" fill="#39ff14" fill-opacity="0.04" stroke="#39ff14" stroke-width="0.5" stroke-opacity="0.3"/>
+  <text x="482" y="254" font-family="monospace" font-size="7" fill="#e0e0e0">Singapore EP</text>
+  <text x="482" y="266" font-family="monospace" font-size="6" fill="#555">W. Tan</text>
+  <text x="482" y="278" font-family="monospace" font-size="6" fill="#39ff14">APPROVED ✓</text>
+  <text x="482" y="287" font-family="monospace" font-size="5.5" fill="#555">Jun 8 — 2 yr</text>
+
+  <!-- Bottom label -->
+  <text x="320" y="342" font-family="monospace" font-size="13" fill="#00ffd5" text-anchor="middle" opacity="0.8">Visa-Way — Immigration Application Tracking Platform</text>
 </svg>

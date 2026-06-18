@@ -1,49 +1,184 @@
 <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    <pattern id="bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1a1a1a" stroke-width="0.5"/>
     </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+
+  <!-- Background -->
   <rect width="640" height="360" fill="#0a0a0a"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
+  <rect width="640" height="360" fill="url(#bg-grid)"/>
 
-  <!-- Head silhouette -->
-  <g transform="translate(80, 80)">
-    <!-- Head outline -->
-    <circle cx="40" cy="35" r="28" fill="none" stroke="#a855f7" stroke-width="2.5"/>
-    <!-- Neck -->
-    <rect x="30" y="60" width="20" height="20" fill="none" stroke="#a855f7" stroke-width="2"/>
-    <!-- Brain hint (inner circle) -->
-    <circle cx="40" cy="35" r="18" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
-  </g>
+  <!-- Browser chrome -->
+  <rect x="20" y="12" width="600" height="300" rx="8" fill="#111" stroke="#222" stroke-width="1"/>
+  <rect x="20" y="12" width="600" height="30" rx="8" fill="#1a1a1a"/>
+  <rect x="20" y="34" width="600" height="8" fill="#1a1a1a"/>
+  <circle cx="38" cy="27" r="5" fill="#ff5f56"/>
+  <circle cx="56" cy="27" r="5" fill="#ffbd2e"/>
+  <circle cx="74" cy="27" r="5" fill="#27c93f"/>
+  <rect x="180" y="18" width="240" height="18" rx="9" fill="#0a0a0a"/>
+  <text x="300" y="31" font-family="monospace" font-size="9" fill="#555" text-anchor="middle">auralis.io/schedule</text>
 
-  <!-- Waveform -->
-  <g transform="translate(240, 100)">
-    <!-- Waveform lines -->
-    <polyline points="0,30 10,20 20,35 30,15 40,30 50,25 60,35 70,20 80,28"
-              fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Frequency indicator dots -->
-    <circle cx="0" cy="30" r="2" fill="#a855f7" opacity="0.6"/>
-    <circle cx="40" cy="30" r="2" fill="#a855f7" opacity="0.6"/>
-    <circle cx="80" cy="28" r="2" fill="#a855f7" opacity="0.6"/>
-  </g>
+  <!-- Left sidebar: patient list + stats -->
+  <rect x="20" y="42" width="138" height="270" fill="#0f0f0f" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="30" y="60" font-family="monospace" font-size="9" fill="#a855f7" font-weight="bold">AURALIS</text>
+  <!-- Stats cards -->
+  <rect x="28" y="66" width="56" height="36" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="0.5"/>
+  <text x="56" y="80" font-family="monospace" font-size="6" fill="#666" text-anchor="middle">Today</text>
+  <text x="56" y="95" font-family="monospace" font-size="16" fill="#a855f7" font-weight="bold" text-anchor="middle" filter="url(#glow)">8</text>
 
-  <!-- Calendar -->
-  <g transform="translate(440, 85)">
-    <!-- Calendar frame -->
-    <rect x="0" y="0" width="70" height="70" fill="none" stroke="#a855f7" stroke-width="2.5" rx="3"/>
-    <!-- Header -->
-    <rect x="0" y="0" width="70" height="18" fill="#a855f7" opacity="0.2"/>
-    <!-- Days grid -->
-    <line x1="0" y1="18" x2="70" y2="18" stroke="#a855f7" stroke-width="1"/>
-    <line x1="23" y1="18" x2="23" y2="70" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
-    <line x1="46" y1="18" x2="46" y2="70" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
-    <!-- Date dots -->
-    <circle cx="10" cy="35" r="2.5" fill="#a855f7" opacity="0.7"/>
-    <circle cx="35" cy="50" r="2.5" fill="#a855f7" opacity="0.7"/>
-    <circle cx="58" cy="40" r="2.5" fill="#a855f7" opacity="0.7"/>
-  </g>
+  <rect x="92" y="66" width="56" height="36" rx="4" fill="#1a1a1a" stroke="#222" stroke-width="0.5"/>
+  <text x="120" y="80" font-family="monospace" font-size="6" fill="#666" text-anchor="middle">Pending</text>
+  <text x="120" y="95" font-family="monospace" font-size="16" fill="#ffbd2e" font-weight="bold" text-anchor="middle">3</text>
 
-  <!-- Project name -->
-  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="28" font-weight="bold" fill="#a855f7" text-anchor="middle">auralis</text>
+  <line x1="28" y1="112" x2="148" y2="112" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="30" y="126" font-family="monospace" font-size="7" fill="#555">PATIENTS</text>
+  <text x="148" y="126" font-family="monospace" font-size="7" fill="#333" text-anchor="end">24 total</text>
+
+  <!-- Patient list rows -->
+  <!-- Row 1 - active now -->
+  <rect x="28" y="130" width="120" height="24" rx="3" fill="#a855f7" fill-opacity="0.08" stroke="#a855f7" stroke-width="0.5" stroke-opacity="0.4"/>
+  <circle cx="40" cy="142" r="8" fill="#222"/>
+  <text x="40" y="146" font-family="monospace" font-size="5.5" fill="#a855f7" text-anchor="middle">SR</text>
+  <text x="52" y="140" font-family="monospace" font-size="7" fill="#ddd">S. Ricci</text>
+  <text x="52" y="150" font-family="monospace" font-size="6" fill="#666">Session now</text>
+
+  <rect x="28" y="158" width="120" height="24" rx="3" fill="#1a1a1a"/>
+  <circle cx="40" cy="170" r="8" fill="#222"/>
+  <text x="40" y="174" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">ML</text>
+  <text x="52" y="168" font-family="monospace" font-size="7" fill="#aaa">M. Luca</text>
+  <text x="52" y="178" font-family="monospace" font-size="6" fill="#555">14:30  →  25m</text>
+
+  <rect x="28" y="186" width="120" height="24" rx="3" fill="#1a1a1a"/>
+  <circle cx="40" cy="198" r="8" fill="#222"/>
+  <text x="40" y="202" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">GV</text>
+  <text x="52" y="196" font-family="monospace" font-size="7" fill="#aaa">G. Vitali</text>
+  <text x="52" y="206" font-family="monospace" font-size="6" fill="#555">16:00  →  50m</text>
+
+  <rect x="28" y="214" width="120" height="24" rx="3" fill="#1a1a1a"/>
+  <circle cx="40" cy="226" r="8" fill="#222"/>
+  <text x="40" y="230" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">AF</text>
+  <text x="52" y="224" font-family="monospace" font-size="7" fill="#aaa">A. Ferrari</text>
+  <text x="52" y="234" font-family="monospace" font-size="6" fill="#555">17:00  →  50m</text>
+
+  <text x="80" y="252" font-family="monospace" font-size="6.5" fill="#333" text-anchor="middle">+ 20 more...</text>
+
+  <line x1="28" y1="258" x2="148" y2="258" stroke="#1a1a1a" stroke-width="1"/>
+  <text x="30" y="272" font-family="monospace" font-size="7" fill="#555">Notes pending</text>
+  <text x="148" y="272" font-family="monospace" font-size="7" fill="#ffbd2e" text-anchor="end">3</text>
+  <text x="30" y="286" font-family="monospace" font-size="7" fill="#555">AI summaries</text>
+  <text x="148" y="286" font-family="monospace" font-size="7" fill="#a855f7" text-anchor="end">21</text>
+  <text x="30" y="300" font-family="monospace" font-size="7" fill="#555">This week</text>
+  <text x="148" y="300" font-family="monospace" font-size="7" fill="#a855f7" text-anchor="end">38 sessions</text>
+
+  <!-- Main: Weekly calendar grid -->
+  <rect x="158" y="42" width="462" height="270" rx="0" fill="#0d0d0d" stroke="#1a1a1a" stroke-width="0.5"/>
+
+  <!-- Week header -->
+  <rect x="158" y="42" width="462" height="28" fill="#111"/>
+  <text x="168" y="60" font-family="monospace" font-size="8" fill="#666">Week of Jun 16 — Jun 22, 2026</text>
+  <text x="612" y="60" font-family="monospace" font-size="7" fill="#a855f7" text-anchor="end">◀ prev  today  next ▶</text>
+
+  <!-- Day column headers -->
+  <!-- x positions: Mon=175, Tue=240, Wed=305, Thu=370, Fri=435, Sat=500, Sun=565 each ~62px wide -->
+  <rect x="158" y="70" width="462" height="18" fill="#1a1a1a"/>
+  <text x="207" y="82" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">MON 16</text>
+  <text x="272" y="82" font-family="monospace" font-size="7" fill="#a855f7" text-anchor="middle">TUE 17</text>
+  <text x="337" y="82" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">WED 18</text>
+  <text x="402" y="82" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">THU 19</text>
+  <text x="467" y="82" font-family="monospace" font-size="7" fill="#666" text-anchor="middle">FRI 20</text>
+  <text x="533" y="82" font-family="monospace" font-size="7" fill="#333" text-anchor="middle">SAT 21</text>
+  <text x="598" y="82" font-family="monospace" font-size="7" fill="#333" text-anchor="middle">SUN 22</text>
+
+  <!-- Vertical day separators -->
+  <line x1="240" y1="88" x2="240" y2="312" stroke="#1a1a1a" stroke-width="0.5"/>
+  <line x1="305" y1="88" x2="305" y2="312" stroke="#1a1a1a" stroke-width="0.5"/>
+  <line x1="370" y1="88" x2="370" y2="312" stroke="#1a1a1a" stroke-width="0.5"/>
+  <line x1="435" y1="88" x2="435" y2="312" stroke="#1a1a1a" stroke-width="0.5"/>
+  <line x1="500" y1="88" x2="500" y2="312" stroke="#1a1a1a" stroke-width="0.5"/>
+  <line x1="565" y1="88" x2="565" y2="312" stroke="#1a1a1a" stroke-width="0.5"/>
+
+  <!-- Hour markers -->
+  <text x="162" y="100" font-family="monospace" font-size="6" fill="#333">09:00</text>
+  <line x1="180" y1="97" x2="620" y2="97" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="124" font-family="monospace" font-size="6" fill="#333">10:00</text>
+  <line x1="180" y1="121" x2="620" y2="121" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="148" font-family="monospace" font-size="6" fill="#333">11:00</text>
+  <line x1="180" y1="145" x2="620" y2="145" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="172" font-family="monospace" font-size="6" fill="#333">12:00</text>
+  <line x1="180" y1="169" x2="620" y2="169" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="196" font-family="monospace" font-size="6" fill="#333">14:00</text>
+  <line x1="180" y1="193" x2="620" y2="193" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="220" font-family="monospace" font-size="6" fill="#333">15:00</text>
+  <line x1="180" y1="217" x2="620" y2="217" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="244" font-family="monospace" font-size="6" fill="#333">16:00</text>
+  <line x1="180" y1="241" x2="620" y2="241" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="268" font-family="monospace" font-size="6" fill="#333">17:00</text>
+  <line x1="180" y1="265" x2="620" y2="265" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="162" y="292" font-family="monospace" font-size="6" fill="#333">18:00</text>
+  <line x1="180" y1="289" x2="620" y2="289" stroke="#1a1a1a" stroke-width="0.5"/>
+
+  <!-- Appointment blocks - MON -->
+  <rect x="183" y="97" width="54" height="46" rx="3" fill="#a855f7" fill-opacity="0.25" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="210" y="114" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">S. Ricci</text>
+  <text x="210" y="124" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">09:00–10:50</text>
+  <text x="210" y="134" font-family="monospace" font-size="5" fill="#666" text-anchor="middle">Anxiety CBT</text>
+
+  <rect x="183" y="145" width="54" height="22" rx="3" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="210" y="160" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">M. Luca</text>
+
+  <rect x="183" y="193" width="54" height="46" rx="3" fill="#00ffd5" fill-opacity="0.12" stroke="#00ffd5" stroke-width="0.5"/>
+  <text x="210" y="210" font-family="monospace" font-size="6" fill="#80ffd5" text-anchor="middle">G. Vitali</text>
+  <text x="210" y="220" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">14:00–15:50</text>
+
+  <rect x="183" y="265" width="54" height="22" rx="3" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="210" y="280" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">A. Ferrari</text>
+
+  <!-- TUE - highlighted as today -->
+  <rect x="241" y="88" width="63" height="224" fill="#a855f7" fill-opacity="0.03"/>
+  <rect x="244" y="97" width="55" height="46" rx="3" fill="#a855f7" fill-opacity="0.35" stroke="#a855f7" stroke-width="1"/>
+  <text x="271" y="114" font-family="monospace" font-size="6" fill="#e8b4ff" text-anchor="middle">S. Ricci</text>
+  <text x="271" y="124" font-family="monospace" font-size="5.5" fill="#aaa" text-anchor="middle">09:00 NOW</text>
+  <rect x="244" y="121" width="55" height="4" rx="0" fill="#a855f7" opacity="0.6" filter="url(#glow)"/>
+
+  <rect x="244" y="169" width="55" height="22" rx="3" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="271" y="184" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">F. Conti</text>
+
+  <rect x="244" y="217" width="55" height="22" rx="3" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="271" y="232" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">R. Bianchi</text>
+
+  <rect x="244" y="265" width="55" height="44" rx="3" fill="#00ffd5" fill-opacity="0.1" stroke="#00ffd5" stroke-width="0.5"/>
+  <text x="271" y="282" font-family="monospace" font-size="6" fill="#80ffd5" text-anchor="middle">P. Marini</text>
+  <text x="271" y="292" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">17:00–18:30</text>
+
+  <!-- WED -->
+  <rect x="308" y="121" width="55" height="22" rx="3" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="335" y="136" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">M. Luca</text>
+  <rect x="308" y="193" width="55" height="46" rx="3" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="335" y="210" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">G. Vitali</text>
+
+  <!-- THU -->
+  <rect x="373" y="97" width="55" height="22" rx="3" fill="#ffbd2e" fill-opacity="0.15" stroke="#ffbd2e" stroke-width="0.5"/>
+  <text x="400" y="112" font-family="monospace" font-size="6" fill="#ffcf6e" text-anchor="middle">Supervision</text>
+  <rect x="373" y="145" width="55" height="22" rx="3" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="400" y="160" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">A. Ferrari</text>
+  <rect x="373" y="241" width="55" height="46" rx="3" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="400" y="258" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">New intake</text>
+
+  <!-- FRI -->
+  <rect x="438" y="121" width="55" height="22" rx="3" fill="#a855f7" fill-opacity="0.18" stroke="#a855f7" stroke-width="0.5"/>
+  <text x="465" y="136" font-family="monospace" font-size="6" fill="#d090ff" text-anchor="middle">R. Bianchi</text>
+  <rect x="438" y="217" width="55" height="22" rx="3" fill="#00ffd5" fill-opacity="0.1" stroke="#00ffd5" stroke-width="0.5"/>
+  <text x="465" y="232" font-family="monospace" font-size="6" fill="#80ffd5" text-anchor="middle">Group sess.</text>
+
+  <!-- Current time line -->
+  <line x1="241" y1="121" x2="304" y2="121" stroke="#a855f7" stroke-width="1" opacity="0.6" filter="url(#glow)"/>
+  <circle cx="241" cy="121" r="3" fill="#a855f7" filter="url(#glow)"/>
+
+  <!-- Bottom label -->
+  <text x="320" y="342" font-family="monospace" font-size="13" fill="#a855f7" text-anchor="middle" opacity="0.8">Auralis — Therapist Scheduling &amp; AI Session Notes</text>
 </svg>

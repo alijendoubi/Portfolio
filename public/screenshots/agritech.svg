@@ -1,51 +1,159 @@
 <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+    <pattern id="bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1a1a1a" stroke-width="0.5"/>
     </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+
+  <!-- Background -->
   <rect width="640" height="360" fill="#0a0a0a"/>
-  <rect width="640" height="360" fill="url(#grid)"/>
+  <rect width="640" height="360" fill="url(#bg-grid)"/>
 
-  <!-- Plant/Leaf -->
-  <g transform="translate(80, 70)">
-    <!-- Stem -->
-    <line x1="40" y1="80" x2="40" y2="0" stroke="#39ff14" stroke-width="2.5"/>
-    <!-- Left leaf -->
-    <path d="M 40 20 Q 20 25 15 40 Q 20 35 40 35 Z" fill="#39ff14" opacity="0.7"/>
-    <!-- Right leaf -->
-    <path d="M 40 45 Q 60 50 65 65 Q 60 60 40 55 Z" fill="#39ff14" opacity="0.7"/>
-    <!-- Top leaf -->
-    <ellipse cx="40" cy="8" rx="8" ry="12" fill="none" stroke="#39ff14" stroke-width="2.5"/>
-  </g>
+  <!-- Browser chrome -->
+  <rect x="20" y="12" width="600" height="300" rx="8" fill="#111" stroke="#222" stroke-width="1"/>
+  <rect x="20" y="12" width="600" height="30" rx="8" fill="#1a1a1a"/>
+  <rect x="20" y="34" width="600" height="8" fill="#1a1a1a"/>
+  <circle cx="38" cy="27" r="5" fill="#ff5f56"/>
+  <circle cx="56" cy="27" r="5" fill="#ffbd2e"/>
+  <circle cx="74" cy="27" r="5" fill="#27c93f"/>
+  <rect x="180" y="18" width="240" height="18" rx="9" fill="#0a0a0a"/>
+  <text x="300" y="31" font-family="monospace" font-size="9" fill="#555" text-anchor="middle">agritech.io/field-monitor</text>
 
-  <!-- Sensor dot (IoT node) -->
-  <g transform="translate(280, 100)">
-    <!-- Central circle -->
-    <circle cx="0" cy="0" r="12" fill="#39ff14" opacity="0.8"/>
-    <!-- Pulsing rings -->
-    <circle cx="0" cy="0" r="25" fill="none" stroke="#39ff14" stroke-width="1.5" opacity="0.4"/>
-    <circle cx="0" cy="0" r="35" fill="none" stroke="#39ff14" stroke-width="1" opacity="0.2"/>
-    <!-- Corner dots -->
-    <circle cx="-20" cy="-20" r="3" fill="#39ff14" opacity="0.5"/>
-    <circle cx="20" cy="-20" r="3" fill="#39ff14" opacity="0.5"/>
-    <circle cx="-20" cy="20" r="3" fill="#39ff14" opacity="0.5"/>
-    <circle cx="20" cy="20" r="3" fill="#39ff14" opacity="0.5"/>
-  </g>
+  <!-- Left: Map area -->
+  <rect x="20" y="42" width="260" height="195" rx="0" fill="#0c0c0c" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="30" y="58" font-family="monospace" font-size="8" fill="#39ff14" font-weight="bold">FIELD MAP — Zone A, Lombardy</text>
 
-  <!-- Water drop -->
-  <g transform="translate(480, 90)">
-    <!-- Drop shape -->
-    <path d="M 20 0 Q 10 15 10 25 Q 10 35 20 40 Q 30 35 30 25 Q 30 15 20 0 Z" fill="none" stroke="#39ff14" stroke-width="2.5"/>
-    <!-- Water lines inside -->
-    <path d="M 15 18 Q 20 20 25 18" stroke="#39ff14" stroke-width="1.5" fill="none" opacity="0.6"/>
-    <path d="M 14 26 Q 20 28 26 26" stroke="#39ff14" stroke-width="1.5" fill="none" opacity="0.6"/>
-  </g>
+  <!-- Map background (farm field grid) -->
+  <rect x="24" y="64" width="252" height="166" rx="3" fill="#0e0e0e" stroke="#1a1a1a" stroke-width="0.5"/>
+  <!-- Field outlines -->
+  <rect x="30" y="70" width="80" height="60" rx="2" fill="#39ff14" fill-opacity="0.04" stroke="#39ff14" stroke-opacity="0.15" stroke-width="0.5"/>
+  <text x="70" y="104" font-family="monospace" font-size="6" fill="#444" text-anchor="middle">Field 1</text>
+  <rect x="118" y="70" width="70" height="60" rx="2" fill="#39ff14" fill-opacity="0.04" stroke="#39ff14" stroke-opacity="0.12" stroke-width="0.5"/>
+  <text x="153" y="104" font-family="monospace" font-size="6" fill="#444" text-anchor="middle">Field 2</text>
+  <rect x="196" y="70" width="70" height="60" rx="2" fill="#39ff14" fill-opacity="0.06" stroke="#39ff14" stroke-opacity="0.2" stroke-width="0.5"/>
+  <text x="231" y="104" font-family="monospace" font-size="6" fill="#444" text-anchor="middle">Field 3</text>
+  <rect x="30" y="138" width="120" height="80" rx="2" fill="#39ff14" fill-opacity="0.03" stroke="#39ff14" stroke-opacity="0.1" stroke-width="0.5"/>
+  <text x="90" y="181" font-family="monospace" font-size="6" fill="#444" text-anchor="middle">Field 4</text>
+  <rect x="158" y="138" width="108" height="80" rx="2" fill="#39ff14" fill-opacity="0.05" stroke="#39ff14" stroke-opacity="0.15" stroke-width="0.5"/>
+  <text x="212" y="181" font-family="monospace" font-size="6" fill="#444" text-anchor="middle">Field 5</text>
 
-  <!-- Connecting lines -->
-  <line x1="150" y1="110" x2="245" y2="110" stroke="#39ff14" stroke-width="1.5" opacity="0.5"/>
-  <line x1="335" y1="110" x2="420" y2="110" stroke="#39ff14" stroke-width="1.5" opacity="0.5"/>
+  <!-- Sensor dots with glow -->
+  <!-- Sensor 1: healthy -->
+  <circle cx="70" cy="90" r="7" fill="#39ff14" fill-opacity="0.15" filter="url(#glow)"/>
+  <circle cx="70" cy="90" r="4" fill="#39ff14" fill-opacity="0.8"/>
+  <circle cx="70" cy="90" r="12" fill="none" stroke="#39ff14" stroke-width="0.5" opacity="0.4"/>
 
-  <!-- Project name -->
-  <text x="320" y="340" font-family="'Monaco', 'Courier New', monospace" font-size="28" font-weight="bold" fill="#39ff14" text-anchor="middle">agritech</text>
+  <!-- Sensor 2: warning -->
+  <circle cx="153" cy="95" r="7" fill="#ffbd2e" fill-opacity="0.15" filter="url(#glow)"/>
+  <circle cx="153" cy="95" r="4" fill="#ffbd2e" fill-opacity="0.8"/>
+  <circle cx="153" cy="95" r="12" fill="none" stroke="#ffbd2e" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Sensor 3: healthy -->
+  <circle cx="231" cy="88" r="7" fill="#39ff14" fill-opacity="0.15" filter="url(#glow)"/>
+  <circle cx="231" cy="88" r="4" fill="#39ff14" fill-opacity="0.8"/>
+
+  <!-- Sensor 4: healthy -->
+  <circle cx="90" cy="168" r="7" fill="#39ff14" fill-opacity="0.15" filter="url(#glow)"/>
+  <circle cx="90" cy="168" r="4" fill="#39ff14" fill-opacity="0.8"/>
+
+  <!-- Sensor 5: alert -->
+  <circle cx="212" cy="175" r="7" fill="#ff3366" fill-opacity="0.15" filter="url(#glow)"/>
+  <circle cx="212" cy="175" r="4" fill="#ff3366" fill-opacity="0.8"/>
+  <circle cx="212" cy="175" r="14" fill="none" stroke="#ff3366" stroke-width="0.5" opacity="0.5" stroke-dasharray="3,2"/>
+
+  <!-- Tooltip -->
+  <rect x="218" y="160" width="58" height="26" rx="3" fill="#1a1a1a" stroke="#ff3366" stroke-width="0.5"/>
+  <text x="247" y="172" font-family="monospace" font-size="6" fill="#ff3366" text-anchor="middle">ALERT</text>
+  <text x="247" y="182" font-family="monospace" font-size="5.5" fill="#888" text-anchor="middle">Low moisture</text>
+
+  <!-- Right panel: gauges -->
+  <rect x="280" y="42" width="160" height="195" rx="0" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="290" y="58" font-family="monospace" font-size="8" fill="#39ff14" font-weight="bold">SENSORS</text>
+  <text x="430" y="58" font-family="monospace" font-size="7" fill="#444" text-anchor="end">live</text>
+  <rect x="422" y="49" width="6" height="6" rx="3" fill="#39ff14" filter="url(#glow)"/>
+
+  <!-- Temperature gauge -->
+  <text x="290" y="76" font-family="monospace" font-size="7" fill="#666">TEMPERATURE</text>
+  <text x="426" y="76" font-family="monospace" font-size="8" fill="#ffbd2e" text-anchor="end">24.3°C</text>
+  <rect x="290" y="80" width="130" height="8" rx="4" fill="#1a1a1a"/>
+  <rect x="290" y="80" width="78" height="8" rx="4" fill="#ffbd2e" fill-opacity="0.5"/>
+  <text x="290" y="99" font-family="monospace" font-size="6" fill="#444">0°C</text>
+  <text x="420" y="99" font-family="monospace" font-size="6" fill="#444" text-anchor="end">40°C</text>
+
+  <!-- Humidity gauge -->
+  <text x="290" y="116" font-family="monospace" font-size="7" fill="#666">HUMIDITY</text>
+  <text x="426" y="116" font-family="monospace" font-size="8" fill="#00ffd5" text-anchor="end">67%</text>
+  <rect x="290" y="120" width="130" height="8" rx="4" fill="#1a1a1a"/>
+  <rect x="290" y="120" width="87" height="8" rx="4" fill="#00ffd5" fill-opacity="0.5"/>
+  <text x="290" y="139" font-family="monospace" font-size="6" fill="#444">0%</text>
+  <text x="420" y="139" font-family="monospace" font-size="6" fill="#444" text-anchor="end">100%</text>
+
+  <!-- Soil moisture gauge -->
+  <text x="290" y="156" font-family="monospace" font-size="7" fill="#666">SOIL MOISTURE</text>
+  <text x="426" y="156" font-family="monospace" font-size="8" fill="#ff3366" text-anchor="end">18%</text>
+  <rect x="290" y="160" width="130" height="8" rx="4" fill="#1a1a1a"/>
+  <rect x="290" y="160" width="23" height="8" rx="4" fill="#ff3366" fill-opacity="0.5"/>
+  <text x="290" y="179" font-family="monospace" font-size="6" fill="#444">0%</text>
+  <text x="420" y="179" font-family="monospace" font-size="6" fill="#ff3366" text-anchor="end">LOW</text>
+  <text x="290" y="193" font-family="monospace" font-size="6" fill="#666">threshold: 25%  —  IRRIGATE NOW</text>
+
+  <!-- Sensor legend -->
+  <line x1="290" y1="205" x2="430" y2="205" stroke="#1a1a1a" stroke-width="1"/>
+  <circle cx="298" cy="217" r="4" fill="#39ff14" opacity="0.7"/>
+  <text x="306" y="221" font-family="monospace" font-size="6" fill="#555">OK  (3)</text>
+  <circle cx="348" cy="217" r="4" fill="#ffbd2e" opacity="0.7"/>
+  <text x="356" y="221" font-family="monospace" font-size="6" fill="#555">WARN  (1)</text>
+  <circle cx="406" cy="217" r="4" fill="#ff3366" opacity="0.7"/>
+  <text x="414" y="221" font-family="monospace" font-size="6" fill="#555">ALERT  (1)</text>
+
+  <!-- Top right: mini stats -->
+  <rect x="440" y="42" width="180" height="80" rx="0" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
+  <rect x="440" y="42" width="88" height="80" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="484" y="62" font-family="monospace" font-size="7" fill="#555" text-anchor="middle">Active sensors</text>
+  <text x="484" y="86" font-family="monospace" font-size="26" fill="#39ff14" font-weight="bold" text-anchor="middle" filter="url(#glow)">12</text>
+  <text x="574" y="62" font-family="monospace" font-size="7" fill="#555" text-anchor="middle">Irrigating</text>
+  <text x="574" y="86" font-family="monospace" font-size="26" fill="#00ffd5" font-weight="bold" text-anchor="middle">2</text>
+
+  <!-- Bottom: irrigation schedule timeline -->
+  <rect x="20" y="237" width="600" height="75" rx="0" fill="#111" stroke="#1a1a1a" stroke-width="0.5"/>
+  <text x="30" y="254" font-family="monospace" font-size="8" fill="#39ff14" font-weight="bold">IRRIGATION SCHEDULE</text>
+  <text x="612" y="254" font-family="monospace" font-size="7" fill="#444" text-anchor="end">today 2026-06-16</text>
+
+  <!-- Timeline base -->
+  <line x1="30" y1="270" x2="610" y2="270" stroke="#1a1a1a" stroke-width="1"/>
+
+  <!-- Hour ticks -->
+  <text x="30" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">00</text>
+  <text x="90" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">04</text>
+  <text x="150" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">08</text>
+  <text x="210" y="282" font-family="monospace" font-size="6" fill="#444" text-anchor="middle">10</text>
+  <text x="255" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">12</text>
+  <text x="330" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">16</text>
+  <text x="405" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">18</text>
+  <text x="480" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">20</text>
+  <text x="555" y="282" font-family="monospace" font-size="6" fill="#333" text-anchor="middle">22</text>
+
+  <!-- Schedule blocks for fields -->
+  <text x="30" y="264" font-family="monospace" font-size="6" fill="#444">F1</text>
+  <rect x="50" y="257" width="45" height="8" rx="2" fill="#39ff14" fill-opacity="0.4"/>
+  <rect x="330" y="257" width="60" height="8" rx="2" fill="#39ff14" fill-opacity="0.3"/>
+
+  <text x="30" y="276" font-family="monospace" font-size="6" fill="#444">F2</text>
+  <rect x="120" y="269" width="30" height="8" rx="2" fill="#ffbd2e" fill-opacity="0.4"/>
+  <rect x="405" y="269" width="40" height="8" rx="2" fill="#ffbd2e" fill-opacity="0.3"/>
+
+  <!-- F5 - alert -->
+  <text x="30" y="294" font-family="monospace" font-size="6" fill="#ff3366">F5</text>
+  <rect x="210" y="285" width="20" height="8" rx="2" fill="#ff3366" fill-opacity="0.6" filter="url(#glow)"/>
+  <text x="236" y="293" font-family="monospace" font-size="6" fill="#ff3366">NOW</text>
+
+  <!-- Current time indicator -->
+  <line x1="210" y1="256" x2="210" y2="295" stroke="#fff" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Bottom label -->
+  <text x="320" y="342" font-family="monospace" font-size="13" fill="#39ff14" text-anchor="middle" opacity="0.8">AgriTech — IoT Field Monitoring &amp; Irrigation Automation</text>
 </svg>
