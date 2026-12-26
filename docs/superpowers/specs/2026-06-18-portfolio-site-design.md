@@ -215,6 +215,7 @@ Layout (desktop): two columns
 └── Right: Direct links as terminal output
     → github.com/alijendoubi
     → linkedin.com/in/ali-jendoubi-ab66b2213
+    → (phone link removed)
     → alijendoubi070@gmail.com
 
 Form backend: Formspree (free tier, no server needed)

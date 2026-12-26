@@ -1,0 +1,267 @@
+{
+ "nodes": [
+  {
+   "label": "Gaucher disease type II",
+   "type": "disease",
+   "at": [
+    0.348,
+    0.234,
+    -0.632
+   ]
+  },
+  {
+   "label": "GBA1",
+   "type": "gene",
+   "at": [
+    0.179,
+    0.047,
+    -0.128
+   ]
+  },
+  {
+   "label": "late-onset Parkinson disease",
+   "type": "disease",
+   "at": [
+    -0.204,
+    -0.354,
+    0.194
+   ]
+  },
+  {
+   "label": "Ambroxol to Slow Progression in Parkinson Disease",
+   "type": "study",
+   "at": [
+    -0.643,
+    -0.043,
+    0.321
+   ]
+  },
+  {
+   "label": "Cure Parkinson's",
+   "type": "funder",
+   "at": [
+    -0.86,
+    0.36,
+    0.362
+   ]
+  },
+  {
+   "label": "International Gaucher Alliance",
+   "type": "patient_group",
+   "at": [
+    0.003,
+    0.516,
+    -0.793
+   ]
+  },
+  {
+   "label": "autophagy",
+   "type": "mechanism",
+   "at": [
+    0.133,
+    0.444,
+    0.304
+   ]
+  },
+  {
+   "label": "SCARB2",
+   "type": "gene",
+   "at": [
+    0.541,
+    0.581,
+    0.454
+   ]
+  },
+  {
+   "label": "Gaucher disease type I",
+   "type": "disease",
+   "at": [
+    0.647,
+    0.319,
+    0.076
+   ]
+  },
+  {
+   "label": "Gaucher disease type III",
+   "type": "disease",
+   "at": [
+    -0.177,
+    0.429,
+    -0.384
+   ]
+  },
+  {
+   "label": "lysosome organization",
+   "type": "mechanism",
+   "at": [
+    0.536,
+    -0.371,
+    0.029
+   ]
+  },
+  {
+   "label": "LRRK2",
+   "type": "gene",
+   "at": [
+    0.263,
+    -0.596,
+    0.33
+   ]
+  },
+  {
+   "label": "SNCA",
+   "type": "gene",
+   "at": [
+    -0.362,
+    -0.598,
+    -0.253
+   ]
+  },
+  {
+   "label": "Lewy body dementia",
+   "type": "disease",
+   "at": [
+    -0.038,
+    -0.362,
+    -0.491
+   ]
+  },
+  {
+   "label": "Parkinson's UK",
+   "type": "patient_group",
+   "at": [
+    -0.366,
+    -0.605,
+    0.61
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": 0,
+   "to": 1,
+   "relation": "caused_by",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0009266"
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "relation": "risk_factor_for",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0008199"
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "relation": "studies_condition",
+   "source": "ClinicalTrials.gov",
+   "url": "https://clinicaltrials.gov/study/NCT05778617"
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "relation": "funds",
+   "source": "cureparkinsons.org.uk",
+   "url": "https://cureparkinsons.org.uk/research/research-projects/ambroxol/"
+  },
+  {
+   "from": 5,
+   "to": 0,
+   "relation": "represents",
+   "source": "gaucheralliance.org",
+   "url": "https://www.gaucheralliance.org/"
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "relation": "participates_in",
+   "source": "Gene Ontology",
+   "url": "https://monarchinitiative.org/HGNC:4177"
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "relation": "participates_in",
+   "source": "Gene Ontology",
+   "url": "https://monarchinitiative.org/HGNC:1665"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "relation": "risk_factor_for",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0009265"
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "relation": "caused_by",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0009265"
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "relation": "caused_by",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0009267"
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "relation": "represents",
+   "source": "gaucheralliance.org",
+   "url": "https://www.gaucheralliance.org/"
+  },
+  {
+   "from": 1,
+   "to": 10,
+   "relation": "participates_in",
+   "source": "Gene Ontology",
+   "url": "https://monarchinitiative.org/HGNC:4177"
+  },
+  {
+   "from": 11,
+   "to": 10,
+   "relation": "participates_in",
+   "source": "Gene Ontology",
+   "url": "https://monarchinitiative.org/HGNC:18618"
+  },
+  {
+   "from": 11,
+   "to": 2,
+   "relation": "risk_factor_for",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0008199"
+  },
+  {
+   "from": 12,
+   "to": 2,
+   "relation": "risk_factor_for",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0008199"
+  },
+  {
+   "from": 1,
+   "to": 13,
+   "relation": "risk_factor_for",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0007488"
+  },
+  {
+   "from": 13,
+   "to": 12,
+   "relation": "caused_by",
+   "source": "Monarch Initiative",
+   "url": "https://monarchinitiative.org/MONDO:0007488"
+  },
+  {
+   "from": 14,
+   "to": 2,
+   "relation": "represents",
+   "source": "parkinsons.org.uk",
+   "url": "https://www.parkinsons.org.uk/"
+  }
+ ]
+}
