@@ -84,13 +84,7 @@ export default function Contact() {
                 <a href="https://linkedin.com/in/ali-jendoubi-ab66b2213" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-cyan transition-colors">
                   linkedin.com/in/ali-jendoubi
                 </a>
-              </motion.div>
-              <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }}>
-                <span className="text-dim">→ </span>
-                <a href="https://github.com/alijendoubi" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-cyan transition-colors">
-                  github.com/alijendoubi
-                </a>
-              </motion.div>
+              </motion.div>
               <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 }}>
                 <span className="text-dim">→ </span>
                 <a href="mailto:alijendoubi070@gmail.com" className="text-primary hover:text-cyan transition-colors">
